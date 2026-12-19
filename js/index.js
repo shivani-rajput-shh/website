@@ -42,7 +42,8 @@ document.addEventListener('submit', async (e) => {
 	const submitBtn =
 		e.submitter ||
 		form.querySelector('#contact-submit, button[type="submit"], input[type="submit"]');
-	const statusEl = form.querySelector('#contact-status');	
+	const statusEl = form.querySelector('#contact-status');
+
 	const payload = {
 		name: form.elements.name.value.trim(),
 		email: form.elements.email.value.trim(),
@@ -51,48 +52,23 @@ document.addEventListener('submit', async (e) => {
 		message: form.elements.message.value.trim(),
 	};
 
-	const setStatus = (msg, state = '') => {
-    if (!statusEl) return;
-    statusEl.textContent = msg;
-    if (state) statusEl.dataset.state = state;
-    else delete statusEl.dataset.state;
-  };
-
-	if (!payload.name || !payload.email || !payload.vu_id || !payload.subject || !payload.message) {
-		setStatus('Please fill in all five fields.', 'error');
-		return;
-	}
-
-	submitBtn.disabled = true;
-	const previousText = submitBtn.textContent;
-	submitBtn.textContent = 'Sending…';
-	setStatus('');
+	if (submitBtn) submitBtn.disabled = true;
 
 	try {
-		const res = await fetch(endpoint, {
+		const res = await fetch('/contact', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(payload),
 		});
-
-		let data = null;
-		try {
-			data = await res.json();
-		} catch (_) {
-			// Non-JSON response is still fine if status is ok
-		}
-
-		if (!res.ok) {
-			throw new Error(data?.error || `Request failed (${res.status})`);
-		}
+		const data = await res.json().catch(() => null);
+		if (!res.ok) throw new Error(data?.error || `Request failed (${res.status})`);
 
 		form.reset();
-		setStatus('Your note made it safely. Thank you!', 'success');
+		if (statusEl) statusEl.textContent = 'Sent!';
 	} catch (err) {
-		setStatus(err.message || 'Couldn’t send that right now — please try again.', 'error');
+		if (statusEl) statusEl.textContent = err.message || 'Failed to send.';
 	} finally {
-		submitBtn.disabled = false;
-		submitBtn.textContent = previousText;
+		if (submitBtn) submitBtn.disabled = false;
 	}
 });
 
