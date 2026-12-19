@@ -1,0 +1,92 @@
+[
+  {
+    "category": "slow-days",
+    "ariaLabel": "Open photo: Sunday, unhurried",
+    "full": "https://res.cloudinary.com/mnjeetvr/image/upload/Screenshot_20260111-145059_2.jpg",
+    "src": "https://res.cloudinary.com/mnjeetvr/image/upload/q_auto:low,h_300,w_300/Screenshot_20260111-145059_2.jpg",
+    "alt": "A sunlit cup of coffee on a quiet cafe table",
+    "title": "Posing with a bike",
+    "caption": "Posing with a bike",
+    "number": "No. 003"
+  },
+  {
+    "category": "slow-days",
+    "ariaLabel": "Open photo: Sunday, unhurried",
+    "full": "https://res.cloudinary.com/mnjeetvr/image/upload/Screenshot_20260124-145556_2.jpg",
+    "src": "https://res.cloudinary.com/mnjeetvr/image/upload/q_auto:low,h_300,w_300/Screenshot_20260124-145556_2.jpg",
+    "alt": "A sunlit cup of coffee on a quiet cafe table",
+    "title": "Posing with a bike",
+    "caption": "Posing with a bike",
+    "number": "No. 003"
+  },
+  {
+    "category": "slow-days",
+    "ariaLabel": "Open photo: Sunday, unhurried",
+    "full": "https://res.cloudinary.com/mnjeetvr/image/upload/Screenshot_20260117-162533_2.jpg",
+    "src": "https://res.cloudinary.com/mnjeetvr/image/upload/q_auto:low,h_300,w_300/Screenshot_20260117-162533_2.jpg",
+    "alt": "A sunlit cup of coffee on a quiet cafe table",
+    "title": "Posing with a bike",
+    "caption": "Posing with a bike",
+    "number": "No. 003"
+  },
+  {
+    "category": "flowers",
+    "ariaLabel": "Open photo: The softest morning",
+    "full": "https://res.cloudinary.com/mnjeetvr/image/upload/Screenshot_20241222-235551.png",
+    "src": "https://res.cloudinary.com/mnjeetvr/image/upload/q_auto:low,h_300,w_300/Screenshot_20241222-235551.png",
+    "alt": "A gathered bouquet of soft pink and white flowers",
+    "title": "The softest morning",
+    "caption": "A little colour for the kitchen table, and a whole new mood for the day.",
+    "number": "No. 001"
+  },
+  {
+    "category": "little-places",
+    "ariaLabel": "Open photo: Somewhere in the hills",
+    "full": "https://res.cloudinary.com/mnjeetvr/image/upload/v1795512377/Screenshot_20250308-132039_2.png",
+    "src": "https://res.cloudinary.com/mnjeetvr/image/upload/q_auto:low,h_300,w_300/Screenshot_20250308-132039_2.png",
+    "alt": "Warm sunlight spilling over a green countryside field",
+    "title": "Somewhere in the hills",
+    "caption": "We took the long way home. Obviously.",
+    "number": "No. 002"
+  },
+  {
+    "category": "slow-days",
+    "ariaLabel": "Open photo: Sunday, unhurried",
+    "full": "https://res.cloudinary.com/mnjeetvr/image/upload/v1795512256/Screenshot_20250305-164007_2.png",
+    "src": "https://res.cloudinary.com/mnjeetvr/image/upload/q_auto:low,h_300,w_300/Screenshot_20250305-164007_2.png",
+    "alt": "A sunlit cup of coffee on a quiet cafe table",
+    "title": "Sunday, unhurried",
+    "caption": "Coffee going cold because the conversation was too good. A perfect afternoon.",
+    "number": "No. 003"
+  },
+  {
+    "category": "flowers",
+    "ariaLabel": "Open photo: Rosewater",
+    "full": "https://res.cloudinary.com/mnjeetvr/image/upload/v1795512250/Screenshot_20250305-164430_2.png",
+    "src": "https://res.cloudinary.com/mnjeetvr/image/upload/q_auto:low,h_300,w_300/Screenshot_20250305-164430_2.png",
+    "alt": "Close-up of a delicate pale pink rose",
+    "title": "Rosewater",
+    "caption": "A rose from the garden, a note from no one in particular, and nowhere else to be.",
+    "number": "No. 004"
+  },
+  {
+    "category": "little-places",
+    "ariaLabel": "Open photo: The seaside kind",
+    "full": "https://res.cloudinary.com/mnjeetvr/image/upload/v1795512657/Screenshot_20250531-121310_2.png",
+    "src": "https://res.cloudinary.com/mnjeetvr/image/upload/q_auto:low,h_300,w_300/Screenshot_20250531-121310_2.png",
+    "alt": "Quiet turquoise water along a sunlit beach",
+    "title": "The seaside kind",
+    "caption": "Bare feet, a book I barely read, and the sea doing all the talking.",
+    "number": "No. 005"
+  },
+  {
+    "category": "little-places",
+    "ariaLabel": "Open photo: The seaside kind",
+    "full": "https://res.cloudinary.com/mnjeetvr/image/upload/v1795617507/ImranWatchman.webp",
+    "src": "https://res.cloudinary.com/mnjeetvr/image/upload/q_auto:low,h_300,w_300/ImranWatchman.webp",
+    "alt": "Quiet turquoise water along a sunlit beach",
+    "title": "The seaside kind",
+    "caption": "Bare feet, a book I barely read, and the sea doing all the talking.",
+    "number": "No. 005"
+  }
+]

@@ -1,5 +1,23 @@
 const COOKIE_NAME = "normie_gate_ok";
 
+function toHex(buffer) {
+  return Array.from(new Uint8Array(buffer))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+async function signPayload(secret, payloadB64) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(`gate-sign:${secret}`),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, encoder.encode(payloadB64));
+  return toHex(sig);
+}
+
 async function makeToken(secret) {
   const data = new TextEncoder().encode(`allowed:${secret}`);
   const hashBuffer = await crypto.subtle.digest("SHA-256", data);
