@@ -15,7 +15,7 @@
 		<header class="site-header">
 			<a class="brand" href="#top" aria-label="The Gilded Room home"><span class="brand-mark" aria-hidden="true">✳</span>The Gilded Room</a>
 			<nav class="nav" aria-label="Main navigation"><a href="#gallery">The gallery</a><a href="#about">Our little note</a>
-				<!-- <a href="#contact" data-open="contact">Say hello</a> -->
+				<a href="#contact" data-open="contact">Say hello</a>
 			</nav>
 			<div class="header-actions">
 				<button class="music-button" id="music-toggle" aria-pressed="false" aria-label="Play gentle background music" onclick="togglemusic()"><span class="music-dot" aria-hidden="true"></span><span>Music off</span></button>
@@ -46,6 +46,47 @@
 				</div>
 			</section>
 			<section class="note-band" id="about"><div class="sparkle" aria-hidden="true">✧ &nbsp; ✧ &nbsp; ✧</div><h2>For the moments you want to keep.</h2><p>A small, slow corner of the internet. Made with love, and a little bit of sparkle.</p></section>
+			<!-- <section class="modal">
+				<button class="modal-close" data-close aria-label="Close contact form">×</button>
+				<div class="eyebrow">The message bucket</div>
+				<h2 id="contact-title">Leave a little note</h2>
+				<p class="modal-intro">Questions, thoughts, or a photo you&apos;d like to share — all welcome.</p>
+
+				<form id="contact-form" data-endpoint="/contact" novalidate>
+				<div class="form-row">
+				<div class="field">
+				<label for="contact-name">Your name</label>
+				<input id="contact-name" name="name" autocomplete="name" placeholder="Clara" required>
+				</div>
+				<div class="field">
+				<label for="contact-vu-id">VU ID</label>
+				<input id="contact-vu-id" name="vu_id" maxlength="16" placeholder="VU12345" required>
+				</div>
+				</div>
+
+				<div class="field">
+				<label for="contact-email">Your email</label>
+				<input id="contact-email" name="email" type="email" autocomplete="email" placeholder="clara@example.com" required>
+				</div>
+
+				<div class="field">
+				<label for="contact-message">Your note</label>
+				<textarea id="contact-message" name="message" required maxlength="5000" rows="4" placeholder="Write me a little something..."></textarea>
+				</div>
+
+				<div class="field">
+				<label for="contact-file">Attach a photo <span class="optional">(optional)</span></label>
+				<input id="contact-file" name="attachment" type="file" accept="image/*">
+				</div>
+
+				<div class="contact-actions">
+				<button class="button" type="submit" id="contact-submit">Send your note</button>
+				<span class="contact-hint">Saved gently · No spam</span>
+				</div>
+
+				<p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+				</form>
+				</section> -->
 		</main>
 		<footer class="footer"><a class="footer-brand" href="#top">The Gilded Room</a><span>Gathered gently · Shared gladly</span><a href="#contact" data-open="contact">Leave a little note</a></footer>
 
@@ -56,14 +97,36 @@
 					<div class="field"><label for="post-caption">The story (as long as you like)</label><textarea id="post-caption" name="caption" maxlength="10000" placeholder="Tell us everything..."></textarea></div>
 					<div class="form-row"><div class="field"><label for="post-category">A little collection</label><select id="post-category"><option value="slow-days">Slow days</option><option value="flowers">Flowers</option><option value="little-places">Little places</option></select></div><div class="field"><label for="post-schedule">Post now or schedule</label><input id="post-schedule" type="datetime-local"></div></div>
 					<button class="button" type="submit" id="post-submit">Add to this gallery</button><p class="form-status" id="post-status" role="status" aria-live="polite"></p>
-					<p class="quiet-note">This static demo adds posts and schedules in this open tab only. For live publishing across visitors, connect a small content endpoint; scheduled publishing needs a Cloudflare Worker Cron trigger. Cloudinary upload can be enabled with an unsigned upload preset.</p>
+					<!--<p class="quiet-note">This static demo adds posts and schedules in this open tab only. For live publishing across visitors, connect a small content endpoint; scheduled publishing needs a Cloudflare Worker Cron trigger. Cloudinary upload can be enabled with an unsigned upload preset.</p> -->
 				</form>
 				<div class="queue-list" id="queue-list" aria-live="polite"></div>
 			</section>
 		</div>
 		<div class="modal-backdrop" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
 			<section class="modal"><button class="modal-close" data-close aria-label="Close contact form">×</button><div class="eyebrow">The message bucket</div><h2 id="contact-title">Leave a little note</h2><p class="modal-intro">Questions, thoughts, or a photo you&apos;d like to share — all welcome.</p>
-				<form id="contact-form"><div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" required></div><div class="field"><label for="contact-email">Your email</label><input id="contact-email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="contact-message">Your note</label><textarea id="contact-message" name="message" required maxlength="5000" placeholder="Write me a little something..."></textarea></div><div class="field"><label for="contact-file">Attach a photo (optional)</label><input id="contact-file" name="attachment" type="file" accept="image/*"></div><button class="button" type="submit">Send your note</button><p class="form-status" id="contact-status" role="status" aria-live="polite"></p><p class="quiet-note">This static edition needs a hosted form endpoint (for example, Formspree or Basin) to deliver messages and image attachments. Add its URL to CONTACT_ENDPOINT in this file.</p></form>
+				<form id="contact-mee">
+					<div class="form-row">
+						<div class="field">
+							<label for="contact-name">Your name</label>
+							<input id="contact-name" name="name" autocomplete="name" placeholder="Clara" required>
+						</div>
+						<div class="field">
+							<label for="contact-vu-id">VU ID</label>
+							<input id="contact-vu-id" name="vu_id" maxlength="16" placeholder="VU12345" required>
+						</div>
+					</div>
+					<div class="field">
+						<label for="contact-email">Your email</label>
+						<input id="contact-email" name="email" type="email" autocomplete="email" placeholder="clara@example.com" required>
+					</div>
+					<div class="field">
+						<label for="contact-subject">Subject</label>
+						<input id="contact-subject" name="subject" maxlength="160" placeholder="Just saying hello" required>
+					</div>
+					<div class="field"><label for="contact-message">Your note</label><textarea id="contact-message" name="message" required maxlength="5000" placeholder="Write me a little something..."></textarea></div>
+					<button class="button" type="submit">Send your note</button>
+					<!-- <p class="form-status" id="contact-status" role="status" aria-live="polite"></p><p class="quiet-note">This static edition needs a hosted form endpoint (for example, Formspree or Basin) to deliver messages and image attachments. Add its URL to CONTACT_ENDPOINT in this file.</p> -->
+				</form>
 			</section>
 		</div>
 		<div class="modal-backdrop lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer"><button class="modal-close" data-close aria-label="Close image viewer">×</button><button class="lightbox-arrow prev" aria-label="Previous photograph">‹</button><div class="lightbox-content"><img id="lightbox-image" src="" alt=""><div class="lightbox-caption" id="lightbox-caption"></div></div><button class="lightbox-arrow next" aria-label="Next photograph">›</button></div>
