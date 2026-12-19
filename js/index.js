@@ -38,7 +38,7 @@ document.addEventListener('submit', async (e) => {
 	if (!form) return; // ignore other forms on the page
 	e.preventDefault();
 
-	const endpoint = form.dataset.endpoint || '/contact';
+	const endpoint = '/contact';
 	const payload = {
 		name: form.elements.name.value.trim(),
 		email: form.elements.email.value.trim(),
