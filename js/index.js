@@ -34,7 +34,7 @@ modals.forEach(modal=>modal.addEventListener('click',event=>{if(event.target===m
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){const opened=document.querySelector('.modal-backdrop.open');if(opened)closeModal(opened)}if(document.querySelector('#lightbox.open')&&event.key==='ArrowRight')showImage(activeIndex+1);if(document.querySelector('#lightbox.open')&&event.key==='ArrowLeft')showImage(activeIndex-1)});
 
 document.addEventListener('submit', async (e) => {
-	const form = e.target.closest('#contact-form');
+	const form = e.target.closest('#contact-mee');
 	if (!form) return; // ignore other forms on the page
 	e.preventDefault();
 
