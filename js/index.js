@@ -35,10 +35,14 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){const opene
 
 document.addEventListener('submit', async (e) => {
 	const form = e.target.closest('#contact-mee');
-	if (!form) return; // ignore other forms on the page
+	if (!form) return; // only touch #contact-form
+
 	e.preventDefault();
 
-	const endpoint = '/contact';
+	const submitBtn =
+		e.submitter ||
+		form.querySelector('#contact-submit, button[type="submit"], input[type="submit"]');
+	const statusEl = form.querySelector('#contact-status');	
 	const payload = {
 		name: form.elements.name.value.trim(),
 		email: form.elements.email.value.trim(),
@@ -46,6 +50,13 @@ document.addEventListener('submit', async (e) => {
 		subject: form.elements.subject.value.trim(),
 		message: form.elements.message.value.trim(),
 	};
+
+	const setStatus = (msg, state = '') => {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    if (state) statusEl.dataset.state = state;
+    else delete statusEl.dataset.state;
+  };
 
 	if (!payload.name || !payload.email || !payload.vu_id || !payload.subject || !payload.message) {
 		setStatus('Please fill in all five fields.', 'error');
@@ -84,6 +95,7 @@ document.addEventListener('submit', async (e) => {
 		submitBtn.textContent = previousText;
 	}
 });
+
 
 document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(item=>item.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');const filter=button.dataset.filter;document.querySelectorAll('.art-card').forEach(card=>card.hidden=filter!=='all'&&card.dataset.category!==filter)}));
 
