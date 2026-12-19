@@ -34,54 +34,56 @@ modals.forEach(modal=>modal.addEventListener('click',event=>{if(event.target===m
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){const opened=document.querySelector('.modal-backdrop.open');if(opened)closeModal(opened)}if(document.querySelector('#lightbox.open')&&event.key==='ArrowRight')showImage(activeIndex+1);if(document.querySelector('#lightbox.open')&&event.key==='ArrowLeft')showImage(activeIndex-1)});
 
 document.addEventListener('submit', async (e) => {
-		e.preventDefault();
+	const form = e.target.closest('#contact-form');
+	if (!form) return; // ignore other forms on the page
+	e.preventDefault();
 
-		const endpoint = form.dataset.endpoint || '/contact';
-		const payload = {
-			name: form.elements.name.value.trim(),
-			email: form.elements.email.value.trim(),
-			vu_id: form.elements.vu_id.value.trim(),
-			subject: form.elements.subject.value.trim(),
-			message: form.elements.message.value.trim(),
-		};
+	const endpoint = form.dataset.endpoint || '/contact';
+	const payload = {
+		name: form.elements.name.value.trim(),
+		email: form.elements.email.value.trim(),
+		vu_id: form.elements.vu_id.value.trim(),
+		subject: form.elements.subject.value.trim(),
+		message: form.elements.message.value.trim(),
+	};
 
-		if (!payload.name || !payload.email || !payload.vu_id || !payload.subject || !payload.message) {
-			setStatus('Please fill in all five fields.', 'error');
-			return;
-		}
+	if (!payload.name || !payload.email || !payload.vu_id || !payload.subject || !payload.message) {
+		setStatus('Please fill in all five fields.', 'error');
+		return;
+	}
 
-		submitBtn.disabled = true;
-		const previousText = submitBtn.textContent;
-		submitBtn.textContent = 'Sending…';
-		setStatus('');
+	submitBtn.disabled = true;
+	const previousText = submitBtn.textContent;
+	submitBtn.textContent = 'Sending…';
+	setStatus('');
 
+	try {
+		const res = await fetch(endpoint, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(payload),
+		});
+
+		let data = null;
 		try {
-			const res = await fetch(endpoint, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify(payload),
-			});
-
-			let data = null;
-			try {
-				data = await res.json();
-			} catch (_) {
-				// Non-JSON response is still fine if status is ok
-			}
-
-			if (!res.ok) {
-				throw new Error(data?.error || `Request failed (${res.status})`);
-			}
-
-			form.reset();
-			setStatus('Your note made it safely. Thank you!', 'success');
-		} catch (err) {
-			setStatus(err.message || 'Couldn’t send that right now — please try again.', 'error');
-		} finally {
-			submitBtn.disabled = false;
-			submitBtn.textContent = previousText;
+			data = await res.json();
+		} catch (_) {
+			// Non-JSON response is still fine if status is ok
 		}
-	});
+
+		if (!res.ok) {
+			throw new Error(data?.error || `Request failed (${res.status})`);
+		}
+
+		form.reset();
+		setStatus('Your note made it safely. Thank you!', 'success');
+	} catch (err) {
+		setStatus(err.message || 'Couldn’t send that right now — please try again.', 'error');
+	} finally {
+		submitBtn.disabled = false;
+		submitBtn.textContent = previousText;
+	}
+});
 
 document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(item=>item.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');const filter=button.dataset.filter;document.querySelectorAll('.art-card').forEach(card=>card.hidden=filter!=='all'&&card.dataset.category!==filter)}));
 
@@ -132,17 +134,17 @@ async function togglemusic() {
 }
 
 window.addEventListener('load', () => {
-  	setTimeout(() => {
+	setTimeout(() => {
 
 		refreshImageList();
 
-  		document.querySelectorAll('.photo-button').forEach((button) => {
+		document.querySelectorAll('.photo-button').forEach((button) => {
 			button.addEventListener('click', () => {
-    			document.querySelector('#lightbox-image').src="";
-      			showImage(activeImages.indexOf(button));
-      			openModal(document.querySelector('#lightbox'));
-    });
-  });
+				document.querySelector('#lightbox-image').src="";
+				showImage(activeImages.indexOf(button));
+				openModal(document.querySelector('#lightbox'));
+			});
+		});
 	}, 3000);
 
 
